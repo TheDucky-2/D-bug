@@ -1,0 +1,5 @@
+-- CreateEnum
+CREATE TYPE "BugStatus" AS ENUM ('UNASSIGNED', 'IN PROGRESS', 'UNDER REVIEW', 'RESOLVED', 'REOPENED');
+
+-- AlterTable
+ALTER TABLE "Bug" ADD COLUMN     "status" "BugStatus" NOT NULL DEFAULT 'UNASSIGNED';

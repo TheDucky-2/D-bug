@@ -1,0 +1,56 @@
+.empty-state-container{
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-lg);
+    min-height:100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    grid-column: span 12;
+    margin-inline: auto;
+}
+
+.empty-state-header{
+
+    gap: var(--space-xs);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.empty-state-title{
+    font-size: var(--text-xl);
+    font-weight: 700;
+    white-space: wrap;
+    text-align: center;
+}
+
+.empty-state-description{
+    font-size: var(--text-sm);
+    text-align: center;
+    color: var(--text-secondary-dark);
+}
+
+.empty-state-button{
+    font-size: var(--font-ms);
+    display: flex;
+    justify-content: center;
+    gap: var(--gap-xs);
+    align-items: center;
+    background-color: var(--color-zinc-400);
+    padding: var(--space-1) var(--space-4);
+    border-radius: 8px;
+    color: var(--background);
+    font-weight: 600;
+}
+
+.empty-state-button:hover{
+    background-color: var(--color-purple-400);
+    transform: translateY(-1.5px);
+    transition: background-color 0.4s ease-in-out, transform 0.4s ease-in-out,
+    color 0.4s ease-in-out;
+    color:  var(--empty-state-CTA-hover-text);
+
+}
+
+

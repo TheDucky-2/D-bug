@@ -1,0 +1,22 @@
+.page-container{
+    width: 100%;
+    padding-inline: var(--space-4);
+    padding-block: var(--space-2);
+
+}
+
+.projects-container{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: var(--space-6);
+}
+
+
+@media(max-width: 600px){
+    .projects-container{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+
+}
+}
