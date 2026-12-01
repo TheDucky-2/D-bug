@@ -1,0 +1,6 @@
+.chart-container{
+    background-color: var(--background);
+    border: 1px solid var(--border-strong);
+        border-radius: 8px;
+padding-block: var(--space-md);
+}

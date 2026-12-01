@@ -1,0 +1,271 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id   String @id @default(cuid())
+  name String
+
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+
+  teamMemberships TeamMember[]
+  email           String
+  emailVerified   Boolean      @default(false)
+  image           String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  sessions        Session[]
+  accounts        Account[]
+  members         Member[]
+  invitations     Invitation[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Organization {
+  id   String @id @default(cuid())
+  name String
+  logo Json?
+
+  users       User[]
+  projects    Project[]
+  teams       Team[]
+  slug        String
+  createdAt   DateTime
+  metadata    String?
+  members     Member[]
+  invitations Invitation[]
+
+  @@unique([slug])
+  @@map("organization")
+}
+
+enum ProjectType {
+  WEB_APP
+  MOBILE_APP
+  DESKTOP_APP
+  API_BACKEND
+  DEVOPS
+  SECURITY
+  OPEN_SOURCE
+  OTHER
+}
+
+model Project {
+  id          String      @id @default(cuid())
+  name        String
+  type        ProjectType @default(OTHER)
+  description String?
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  teamId String?
+  team   Team?   @relation(fields: [teamId], references: [id], onDelete: SetNull)
+
+  bugs Bug[]
+}
+
+enum BugPriority {
+  P1
+  P2
+  P3
+  P4
+}
+
+enum BugSeverity {
+  LOW
+  HIGH
+  MEDIUM
+  CRITICAL
+}
+
+enum BugStatus {
+  UNASSIGNED
+  IN_PROGRESS @map("IN PROGRESS")
+  UNDER_REVIEW @map("UNDER REVIEW")
+  RESOLVED
+  REOPENED
+}
+
+model BugComment {
+  id        String   @id @default(cuid())
+  content   String
+  bugId     String
+  bug       Bug      @relation(fields: [bugId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Bug {
+  id          String       @id @default(cuid())
+  title       String
+  description String?
+  severity    BugSeverity  @default(LOW)
+  priority    BugPriority  @default(P4)
+  status      BugStatus    @default(UNASSIGNED)
+  screenshot  Json?
+  stackTrace  String?
+  pageURL     String?
+  environment String
+  comments    BugComment[]
+  projectId   String
+  project     Project      @relation(fields: [projectId], references: [id])
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+enum TeamRole {
+  OWNER
+  ADMIN
+  DEVELOPER
+  REVIEWER
+}
+
+enum TeamStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model Team {
+  id          String  @id @default(cuid())
+  name        String
+  description String?
+  avatar      Json?
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  members  TeamMember[]
+  projects Project[]
+
+  status TeamStatus @default(ACTIVE)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  memberCount Int @default(0)
+
+  @@unique([organizationId, name])
+  @@index([organizationId])
+  @@map("team")
+}
+
+model TeamMember {
+  id String @id @default(cuid())
+
+  teamId String
+  userId String
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  role TeamRole @default(DEVELOPER)
+
+  joinedAt DateTime @default(now())
+
+  membershipKey String?
+  createdAt     DateTime?
+
+  @@unique([teamId, userId])
+  @@index([userId])
+  @@unique([membershipKey])
+  @@index([teamId])
+  @@map("teamMember")
+}
+
+model Session {
+  id                   String   @id
+  expiresAt            DateTime
+  token                String
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  ipAddress            String?
+  userAgent            String?
+  userId               String
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activeOrganizationId String?
+
+  activeTeamId String?
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model Member {
+  id             String       @id
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role           String       @default("member")
+  createdAt      DateTime
+
+  @@index([organizationId])
+  @@index([userId])
+  @@map("member")
+}
+
+model Invitation {
+  id             String       @id
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  email          String
+  role           String?
+  status         String       @default("pending")
+  expiresAt      DateTime
+  createdAt      DateTime     @default(now())
+  inviterId      String
+  user           User         @relation(fields: [inviterId], references: [id], onDelete: Cascade)
+
+  teamId String?
+
+  @@index([organizationId])
+  @@index([email])
+  @@map("invitation")
+}
