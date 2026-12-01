@@ -57,3 +57,11 @@ Thumbs.db
 *.log
 *.bak
 *.tmp
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example

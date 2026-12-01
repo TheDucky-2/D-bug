@@ -4,8 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { FolderKanban, LoaderCircle } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import React, { Suspense } from 'react'
-import "../../../components/Org/Organization.css"
-
+import "../../../../components/Org/Organization.css"
 
 const Organization =async  ({orgId}: {orgId:string}) => {
 

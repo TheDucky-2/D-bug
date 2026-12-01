@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import {prisma} from "../../../lib/prisma"
+import {prisma} from "../../../../lib/prisma"
 import { BugPriority, BugSeverity } from "@/lib/generated/prisma/enums";
 
 export async function POST(request: NextRequest){
