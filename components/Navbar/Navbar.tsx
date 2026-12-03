@@ -13,11 +13,49 @@ import { Home, Sparkles, BadgeDollarSign, BookOpen, CirclePlay, Bug, Users, Shie
 import { menu } from "framer-motion/m";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+
+
+export type NavbarLink = {
+  id: number
+  title: string
+  href: string
+}
+
+export const NavbarLinks: NavbarLink[] = [
+ {
+  id: 1,
+  title: "Home",
+  href: "/"
+} ,
+ {
+  id: 2,
+  title: "Features",
+  href: "/features"
+},
+ {
+  id: 3,
+  title: "Pricing",
+  href: "/pricing"
+},
+ {
+  id: 4,
+  title: "Integrations",
+  href: "/integrations"
+},
+ {
+  id: 5,
+  title: "Docs",
+  href: "docs"
+}
+
+]
 
 const Navbar = () => {
 
   const menuRef = useRef<HTMLDivElement | null>(null);
+
+  const pathName = usePathname()
 
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
@@ -63,10 +101,27 @@ const Navbar = () => {
         {/** link container */}
         <div id="desktop-navlink-container">
 
-          <Link className="navlink" href="/"> Home</Link>
-          <Link className="navlink" href="/features"> Features </Link>
-          <Link className="navlink" href="/pricing"> Pricing</Link>
-          <Link className="navlink" href="/docs"> Docs </Link>
+          {
+            NavbarLinks.map((link) => {
+              
+              const isActive = pathName === link.href 
+              
+              return (
+              <Link 
+              href={link.href}
+              key={link.id}
+              className={`navlink relative transition-colors duration-300 ${ isActive ? "active" : ""}`}>
+                {link.title}
+
+                  {isActive && (
+              <span className="absolute -bottom-3 -left-1 h-0.5 w-full bg-primary" />
+            )}
+              </Link>
+            )})
+          }
+
+      
+  
 
         </div>
 

@@ -39,15 +39,14 @@ export type Project = {
   updatedAt: Date;
 };
 
-type ProjectType =   "WEB_APP" | "MOBILE_APP" | "DESKTOP_APP" | "API_BACKEND"
-  | "DEVOPS"
-  | "SECURITY"
-  | "OPEN_SOURCE"
-  | "OTHER"
+type ProjectType =   {
+  id: string
+  type: string
+}
 
 type CreateProject = Omit<Project, "id" | "createdAt" | "updatedAt">
 
-export const PROJECT_TYPES = [
+export const PROJECT_TYPES : ProjectType[] = [
   { id: "WEB_APP", type: "WEB_APP" },
   { id: "MOBILE_APP", type: "MOBILE_APP" },
   { id: "DESKTOP_APP", type: "DESKTOP_APP" },
@@ -66,7 +65,10 @@ const CreateProjectForm = ({formTrigger, organizationId}: CreateProjectFormProps
     
   const [formData, setFormData] = useState<CreateProject>({
     name: '',
-    type: "OTHER",
+    type: {
+      id: "OTHER",
+      type: "OTHER"
+    },
     description: ""
   })
 
@@ -100,16 +102,14 @@ const CreateProjectForm = ({formTrigger, organizationId}: CreateProjectFormProps
     try{   
       setIsLoading(true)
 
-    const projectData = new FormData()
-
-
-      projectData.append("name", formData.name )
-      projectData.append("type", formData.type )
-      projectData.append("description", formData.description ?? "" )
+    const payload = {...formData, organizationId: organizationId}
 
     const response = await fetch("/api/projects", {
-    method: "POST",
-    body: projectData
+    method: "POST",  
+    headers: {
+    "Content-Type": "application/json",
+  },
+    body: JSON.stringify(payload)
     })
 
     console.log("Ressponse", response)
@@ -170,7 +170,7 @@ const CreateProjectForm = ({formTrigger, organizationId}: CreateProjectFormProps
 
             <div className='flex flex-col gap-1 w-full'>
                 <label className='input-label'>Type</label>
-                <select className={`input py-1`} onChange={handleOnChange}>
+                <select className={`input py-1`} name="type" onChange={handleOnChange}>
                   {PROJECT_TYPES.map((projectType) => {
                     return <option value={projectType.type} key={projectType.id}>{projectType.type}</option>
                   })}

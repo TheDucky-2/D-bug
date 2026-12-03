@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { Activity, MessageCircle, MessageCircleMore } from 'lucide-react'
 import { AvatarFallback, Avatar, AvatarImage } from '../ui/avatar';
-import { Bug } from './CreateBugForm';
+import { Bug } from '../Bugs/CreateBugForm';
 
 type BugComment = {
   id: string;

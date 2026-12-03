@@ -1,23 +1,17 @@
 import "./Sidebar.css"
 import DarkLogo from "../../assets/DarkLogo.png"
-import { ChevronsUpDown, EllipsisVertical, Moon, Sun } from "lucide-react"
+import { Bug, BuildingComplex, ChevronsUpDown, EllipsisVertical, Moon, Sun, UsersRoundCollaboration } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import SidebarFooterMenu from "./SidebarFooterMenu"
 import Link from "next/link"
 import Image from "next/image"
 import { 
-  sidebarOrganizationItemsList, 
-  sidebarBugItemsList,
-  sidebarWorkspaceItemsList
+SidebarLinkItems
 } from "./sidebarData"
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
 import { SetStateAction, useState } from "react"
 import { useTheme } from "@/context/ThemeContext"
 import { auth } from "@/lib/auth"
+import SidebarCollapsibleMenu from "./SidebarCollapsibleMenu"
 
 
 export type SidebarProps = {
@@ -66,116 +60,16 @@ const Sidebar = ({user,isSidebarCollapsed, setIsSidebarCollapsed, selectedPage, 
 
       {/* SIDEBAR MAIN */}
       <main className="sidebar-main">
+        {SidebarLinkItems.map((linkItem) => {
 
-        <Collapsible 
-        open={openMenu === "organization"} 
-        onOpenChange={(open) => {
-          setOpenMenu(open ? "organization" : null)
+          return <SidebarCollapsibleMenu
+            key={linkItem.id}
+            openMenu={openMenu}
+            setOpenMenu={setOpenMenu}
+            sidebarLinkItem={linkItem}
+          />
+        })}
 
-        }}>
-        <div className="sidebar-links-container">
-
-          <CollapsibleTrigger className={`collapsible-menu-trigger`}>
-            <h3>
-              ORGANIZATION
-            </h3>
-            
-            <ChevronsUpDown className="" size={15}/>
-
-          </CollapsibleTrigger>
-          
-          <CollapsibleContent>
-            <ul className="organization-links">
-            {sidebarOrganizationItemsList.map((item, index) => {
-              return (
-                <Link 
-                href={item.link}
-                key={item.link}
-                className="organization-item"
-                >
-                  <item.icon color="white" size={16}/>
-                  {item.title}
-                </Link>
-              )
-            })}
-            </ul>
-          </CollapsibleContent>
-        </div>
-        </Collapsible>
-          
-        <Collapsible         
-        open={openMenu === "bugs"} 
-        onOpenChange={(open) => {
-          setOpenMenu(open ? "bugs" : null)
-
-        }}>
-          <div className="sidebar-links-container">
-          <CollapsibleTrigger className={`collapsible-menu-trigger`}>
-            <h3>
-              BUGS
-            </h3>
-            
-            <ChevronsUpDown size={15}/>
-
-          </CollapsibleTrigger>
-            
-          <CollapsibleContent>
-            <ul className="organization-links">
-            {sidebarBugItemsList.map((item, index) => {
-              return (
-                 <Link 
-                href={item.link}
-                key={item.link}
-                className="organization-item"
-                >
-                  <item.icon color="white" size={16}/>
-                  {item.title}
-                </Link>
-              )
-            })}
-            </ul>
-          </CollapsibleContent>
-
-          </div>
-
-        </Collapsible>
-
-        <Collapsible        
-        open={openMenu === "workspace"} 
-        onOpenChange={(open) => {
-          setOpenMenu(open ? "workspace" : null)
-
-        }}>
-        <div className="sidebar-links-container">
-
-          <CollapsibleTrigger className={`collapsible-menu-trigger`}>
-            <h3>
-              WORKSPACE
-            </h3>
-            
-            <ChevronsUpDown size={15}/>
-
-          </CollapsibleTrigger>
-          
-          <CollapsibleContent>
-            <ul className="organization-links">
-            {sidebarWorkspaceItemsList.map((item, index) => {
-              return (
-                 <Link 
-                href={item.link}
-                key={item.link}
-                className="organization-item"
-                >
-                  <item.icon color="white" size={16}/>
-                  {item.title}
-                </Link>
-              )
-            })}
-            </ul>
-          </CollapsibleContent>
-
-        </div>
-        </Collapsible>
       </main>
 
       {/* SIDEBAR FOOTER */}

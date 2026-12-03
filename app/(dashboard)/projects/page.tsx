@@ -1,47 +1,34 @@
 'use client'
 
-import { Bug, Building2, Plus } from 'lucide-react'
-import React, { useState } from 'react'
+import { Bug, Building2, Plus, SquareKanbanPlus } from 'lucide-react'
+import React, { useEffect, useState } from 'react'
 import Form from '@/components/ui/Form/Form'
 import CreateOrgForm from '@/components/Org/CreateOrgForm'
 import EmptyState from '@/components/EmptyState/EmptyState'
 import { useOrganization } from '@/context/OrganizationContext'
 import { Project } from '@/types/project'
 import CreateProjectForm from '@/components/Project/CreateProjectForm'
+import { organization } from 'better-auth/plugins'
+import { BreadCrumbLinks } from '@/components/BreadCrumbLinks/BreadCrumbLinks'
+import { useMemo } from 'react'
+import KPICard from '@/components/KPICard/KPICard'
+import { useProjects } from '@/context/ProjectContext'
+import { toast } from 'sonner'
+import { Suspense } from 'react'
+import { LoaderCircle } from 'lucide-react'
+import ProjectContent from '@/components/Project/ProjectContent'
 
-const Projects = () => {
 
-  const {activeOrganization} = useOrganization()
 
-  const projects = activeOrganization?.projects
+export const Projects = () => {
+    return <Suspense 
+    fallback={
+    <div className='flex font-bold items-center gap-1'>
+        Fetching Project Details<LoaderCircle size={24} color='teal' className={'animate-spin'}/>
+    </div>}>
 
-   if(!projects){
-    return  <EmptyState
-      title="No projects yet."
-      actionLabel="Create project"
-      actionURL="/projects"
-      description="Get started by creating your first project!"
-      icon={Building2}
-      action={
-        <CreateProjectForm
-        organizationId='1234567890'
-        formTrigger={
-         <button
-          className="empty-state-button"
-          >
-            <Plus size={18}/>
-            Create Project
-          </button>
-        }
-        />
-      }
-      
-      />
-   }
-
-  return (
-    <div>Projects</div>
-  )
+        <ProjectContent/>
+    </Suspense>
 }
 
 export default Projects

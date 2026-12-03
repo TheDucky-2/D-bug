@@ -11,6 +11,7 @@ import {BugProvider} from "@/context/BugContext";
 import { OrganizationProvider } from "@/context/OrganizationContext";
 import { TeamProvider } from "@/context/TeamContext";
 import { AuthProvider } from "@/context/AuthContext";
+import { ProjectProvider } from "@/context/ProjectContext";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -33,27 +34,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
+      className={cn(
+        "h-full",
+        "antialiased",
+        geistSans.variable,
+        geistMono.variable,
+        "font-sans",
+        inter.variable
+      )}
     >
       <body className="min-h-full flex flex-col">
         <AuthProvider>
-        <ThemeProvider>
-          <ImageKitProvider
-          urlEndpoint={`${process.env.IMAGEKIT_URL_ENDPOINT}`}
-          >
-            
-          <TooltipProvider>
-            <OrganizationProvider>
-              <TeamProvider>
-              <BugProvider>
-            {children}
-          </BugProvider>
-          </TeamProvider>
-          </OrganizationProvider>
-       
-          </TooltipProvider>
-          </ImageKitProvider>
-        </ThemeProvider>
+          <ThemeProvider>
+            <ImageKitProvider
+              urlEndpoint={`${process.env.IMAGEKIT_URL_ENDPOINT}`}
+            >
+              <TooltipProvider>
+                {children}
+              </TooltipProvider>
+            </ImageKitProvider>
+          </ThemeProvider>
         </AuthProvider>
       </body>
     </html>

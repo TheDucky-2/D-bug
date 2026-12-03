@@ -17,7 +17,7 @@ export async function requireAuth(){
     const session = await getCurrentUser()
 
     if(!session){
-        redirect("/login")
+        redirect("/auth/login")
     }
 
     return session;

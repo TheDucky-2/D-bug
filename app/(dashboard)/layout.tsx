@@ -1,24 +1,46 @@
 
-import React from 'react'
+import React, { Suspense } from 'react'
 
 import Dashboard from './Dashboard'
-import { requireAuth } from '@/lib/authenticate'
+import { getCurrentUser, requireAuth } from '@/lib/authenticate'
+import { LoaderCircle } from 'lucide-react'
+import { OrganizationProvider } from '@/context/OrganizationContext'
+import { ProjectProvider } from '@/context/ProjectContext'
+import { TeamProvider } from '@/context/TeamContext'
+import { BugProvider } from '@/context/BugContext'
+import UnauthorizedRedirect from '@/components/Auth/Unauthorized'
 
 
-const DashboardLayout = async ({children}: {children: React.ReactNode}) => {
+export  default async function DashboardLayout ({
+  children,
+}: {
+  children: React.ReactNode;
+}){
+  const session = await getCurrentUser();
 
-    const session = await requireAuth()
+  if(!session?.user){
+    return <UnauthorizedRedirect/>
+  }
+
   return (
-       
-    <div>
-      <Dashboard
-      user={session?.user}
-      >
-        {children}
-      </Dashboard>
+    <OrganizationProvider>
+      <ProjectProvider>
+        <TeamProvider>
+          <BugProvider>
+            <Suspense fallback={
+                  <div className='flex font-bold items-center gap-1'>
+                      Fetching Organization Details
+                      <LoaderCircle size={24} color='teal' className={'animate-spin'}/>
+                  </div>}>
 
-    </div>
-  )
-}
+              <Dashboard user={session.user}>
+                {children}
+              </Dashboard>
 
-export default DashboardLayout
+            </Suspense>
+          </BugProvider>
+        </TeamProvider>
+      </ProjectProvider>
+    </OrganizationProvider>
+  );
+};

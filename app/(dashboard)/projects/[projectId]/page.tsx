@@ -1,7 +1,7 @@
 import React from 'react'
 import { LoaderCircle, Bug } from 'lucide-react'
 import { Suspense } from 'react'
-import CreateBugForm from '@/components/Bug/CreateBugForm'
+import CreateBugForm from '@/components/Bugs/CreateBugForm'
 
 const Project = ({projectId}: {projectId: string}) => {
 

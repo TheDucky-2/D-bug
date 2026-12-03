@@ -5,10 +5,8 @@ import { useRouter } from "next/navigation";
 import { LoginUser } from "@/types/user";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Github, Google } from '@lobehub/icons';
-import {Moon, Sun} from "lucide-react"
 import { useTheme } from "@/context/ThemeContext";
-import { LoaderCircle, LogIn, Eye, EyeOff, Home, ArrowLeft, UserPlus } from "lucide-react";
+import { LoaderCircle, LogIn, Eye, EyeOff, Home, ArrowLeft, UserPlus, Building } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Organization } from "@/types/organization";
 import type LoginData from "@/types/auth";
@@ -18,12 +16,14 @@ import { Toast } from "@base-ui/react";
 import { Card, CardTitle, CardHeader, CardDescription } from "@/components/ui/card";
 import "../Auth.css"
 import { Separator } from "@/components/ui/separator";
+import { useAuth } from "@/context/AuthContext";
 
 type FormStatus = "idle" | "submitted" | "loading" | "success" | "error"
 
 
 const Login = () => {
 
+    const {loginWithGithub} = useAuth()
     const router = useRouter()
     const [error, setError] = useState<string >("");
     const [formStatus, setFormStatus] = useState<FormStatus>("idle")
@@ -159,6 +159,7 @@ const Login = () => {
                     </div>
 
                     <div className='oauth-btn-container'>
+                        <div className="flex items-center gap-2">
                     <button className='oauth-btn'>
                         <svg xmlns="http://www.w3.org/2000/svg"  fill="currentColor" className="auth-btn-icon" viewBox="0 0 16 16">
                         <path d="M15.545 6.558a9.4 9.4 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.7 7.7 0 0 1 5.352 2.082l-2.284 2.284A4.35 4.35 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.8 4.8 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.7 3.7 0 0 0 1.599-2.431H8v-3.08z"/>
@@ -166,13 +167,21 @@ const Login = () => {
                         <span>Google</span>
                     </button>
 
-                    <button className='oauth-btn'>
+                    <button className='oauth-btn'
+                    onClick={loginWithGithub}
+                    >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" id="Github-Logo-2--Streamline-Logos" className='auth-btn-icon'
                     ><desc>{"\n    Github Logo 2 Streamline Icon: https://streamlinehq.com\n  "}</desc><path 
                     fill="currentColor" d="M11.996 1.284a10.986 10.986 0 0 0 -3.472 21.412c0.548 0.095 0.722 -0.227 0.722 -0.517 0 -0.263 0.006 -0.991 0 -1.91 -3.057 0.662 -3.688 -1.448 -3.688 -1.448a2.907 2.907 0 0 0 -1.22 -1.607c-0.997 -0.682 0.075 -0.669 0.075 -0.669a2.307 2.307 0 0 1 1.683 1.131 2.34 2.34 0 0 0 3.197 0.914 2.34 2.34 0 0 1 0.697 -1.464c-2.439 -0.279 -5.004 -1.22 -5.004 -5.432a4.248 4.248 0 0 1 1.132 -2.948 3.942 3.942 0 0 1 0.107 -2.907s0.924 -0.295 3.02 1.128a10.402 10.402 0 0 1 5.503 0c2.102 -1.422 3.018 -1.128 3.018 -1.128 0.405 0.92 0.444 1.96 0.109 2.907a4.243 4.243 0 0 1 1.13 2.95c0 4.223 -2.569 5.15 -5.016 5.42a2.604 2.604 0 0 1 0.752 2.026v3.041c0 0.294 0.177 0.619 0.735 0.512a10.986 10.986 0 0 0 -3.48 -21.411Z" strokeWidth={1} /></svg>
                     <span>Github</span>
                     </button>
+                    </div>
 
+                    <div className="flex items-center">
+                        <button className="oauth-btn">
+                           <Building/> Sign in with SSO
+                        </button>
+                    </div>
                     </div>
         
                     <div className='justify-center flex relative p-4'>

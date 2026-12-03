@@ -4,13 +4,15 @@ import { authClient } from "@/lib/auth-client"
 import { Organization, OrganizationContextType } from "@/types/organization"
 import React, { createContext, SetStateAction, useContext, useEffect } from "react"
 import { useState } from "react"
+import { useAuth } from "./AuthContext"
+import UnAuthorized from "@/components/Auth/Unauthorized"
+import { useRouter } from "next/navigation"
 
 type OrganizationContext = {
     organization: Organization | null
     activeOrganization: Organization | null
     setOrganization: React.Dispatch<SetStateAction<Organization | null>>
     isLoading: boolean
-    setIsLoading: React.Dispatch<SetStateAction<boolean>>
     error: string
     setError: React.Dispatch<SetStateAction<string>>
 }
@@ -22,8 +24,20 @@ export const OrganizationProvider = ({
 }: {children: React.ReactNode}) => {
 
     const [organization, setOrganization] = useState<Organization | null>(null)
-    const [isLoading, setIsLoading]= useState<boolean>(false)
     const [error, setError] = useState<string>("")
+
+    /** Checking for  */
+    const {user, isLoading} = useAuth()
+
+    if(isLoading){
+        <div>Authenticating...</div>;
+    }
+
+
+
+
+
+
 
     const {data: allOrganizations, isPending} = authClient.useListOrganizations()
 
@@ -49,7 +63,7 @@ export const OrganizationProvider = ({
     <OrganizationContext.Provider
     value={{organization,
         activeOrganization: activeOrganization ?? null,
-        allOrganizations: allOrganizations ?? [], setOrganization,error, setError, isLoading: isLoading || isPending, setIsLoading}}
+        allOrganizations: allOrganizations ?? [], setOrganization,error, setError, isLoading: isLoading || isPending}}
     >
         {children}
     </OrganizationContext.Provider>

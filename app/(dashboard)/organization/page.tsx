@@ -12,6 +12,8 @@ import EmptyState from '@/components/EmptyState/EmptyState'
 import { useOrganization } from '@/context/OrganizationContext'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import OrganizationTable from '@/components/Org/OrgTable'
+import { InviteMemberDialog } from '@/components/Org/InviteMembers'
+import { BreadCrumbLinks } from '@/components/BreadCrumbLinks/BreadCrumbLinks'
 
 
 export type User = {
@@ -20,20 +22,20 @@ export type User = {
     avatar?: string
 }
 
-export type Bug = {
-    id: string
-    title: string
-    screenshot?: File
-    description: string
-    environment: string
-    stepsToReproduce:string
-    pageURL?: string
-    reporter: User
-    reportedAt: string
-    severity: string
-    priority: string
-    assignee: User
-}
+
+export const OrganizationPageBreadCrumbLinks = [
+  {
+  id: 1,
+  title: "Home",
+  href:"/"
+},
+  {
+  id: 2,
+  title: "Organization",
+  href:"/organization"
+},
+]
+
 
 const Organizations = () => {
 
@@ -70,7 +72,10 @@ const Organizations = () => {
 
         {/* Page title */}
         <section className="mb-8 flex flex-col justify-between gap-4 pb-7 sm:flex-row sm:items-center">
-          <div>
+          <div className='flex flex-col gap-4'>
+            <BreadCrumbLinks
+            breadCrumbLinkList={OrganizationPageBreadCrumbLinks}
+            />
             <h1 className="text-3xl font-semibold tracking-tight">
               Overview
             </h1>
@@ -79,10 +84,13 @@ const Organizations = () => {
             </p>
           </div>
 
+          <InviteMemberDialog
+          formTrigger={          
           <button className="dashboard-primary-btn">
             <Plus size={16} />
             Invite members
           </button>
+        }/>
         </section>
 
         {/** CARDS */}

@@ -4,24 +4,30 @@
     min-height: 100vh;
     overflow-x: clip;
 }
+
 .form-container{
     display: flex;
     height: 100%;
     align-items: center;
     justify-content: center;
     overflow-x: clip;
-    background: linear-gradient(
-  135deg,
-  #080808 0%,
-  #14090A 35%,
-  #3A0D12 65%,
-  #F5F5F5 100%
-);
+ background-image: url("/auth-bg-light.svg");
+      background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 
 }
 
+html.dark .form-container {
+
+    background-image: url("/auth-bg.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
 .auth-form{
+    background-color: var(--surface-2);
     border: 1px solid var(--border-subtle);
     border-radius: 10px;
     padding-block: var(--padding-md);
@@ -40,7 +46,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap-md);
-
 }
 
 .separator{
@@ -181,6 +186,7 @@
     display: flex;
     gap: var(--gap-sm);
     margin-top: var(--gap-md);
+    flex-direction: column;
 
 }
 

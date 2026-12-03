@@ -1,5 +1,5 @@
 
-import BugsContent from '@/components/Bug/BugContent'
+import BugsContent from '@/components/Bugs/BugContent'
 
 export type User = {
     id: string

@@ -3,14 +3,14 @@ import { LoaderCircle, Bug as BugIcon,UserRound, Flag,CircleDot,
      Code, Image as ImageIcon, AlertTriangle, AlertCircle, 
      CircleCheck, OctagonAlert, Ellipsis, Activity,
      Download} from 'lucide-react';
-import "../../../../components/Bug/Bugs.css"
+import "../../../../components/Bugs/Bugs.css"
 import { prisma } from '@/lib/prisma';
 import Image from 'next/image';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Separator } from '@/components/ui/separator';
 import type { LucideIcon } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import BugActivity from '@/components/Bug/BugActivity';
+import BugActivity from '@/components/Bugs/BugActivity';
 
 
 
@@ -228,7 +228,6 @@ const bugLabels: BugLabel[] = [
   
   )
 }
-
 
 
 export const Bug = ({params} : BugProps) => {

@@ -88,7 +88,7 @@
 
 .navlink{
     text-decoration: none;
-    font-size: var(--text-sm);
+    font-size: var(--text-md);
     display: flex;
     gap: var(--gap-sm);
     align-items: center;
@@ -105,7 +105,13 @@
 
 .navlink:hover {
 
-    color: var(--navlink-hover-text);
+    color: var(--primary-hover);
+}
+
+.navlink.active::after{
+    content: "";
+
+
 }
 
 
@@ -160,7 +166,7 @@ header{
 
 .desktop-btn-container{
 
-    gap: var(--gap-3xl);
+    gap: var(--gap-xl);
     display: flex;
     align-items: center;
 
@@ -168,7 +174,6 @@ header{
 
 .register-btn{
 
-    padding-inline: var(--gap-lg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -180,7 +185,7 @@ header{
 }
 
 .register-btn:hover{
-    color: rgb(24, 163, 238);
+    color: var(--primary);
     transition:  all 0.3s ease-in-out;
 
 }

@@ -16,31 +16,22 @@ import {
   ChartLine,
   Flag,
   UserRoundGroup,
+  UserRoundPlus,
+  UsersRoundCollaboration,
+  BuildingComplex,
+  UserGroup,
+  
 } from "lucide-react";
 
 
-export interface sidebarOrganizationItemProps{
+export interface sidebarItemProps{
 
   title: string;
   link: string;
   icon: LucideIcon
 }
 
-export interface sidebarBugItemProps{
-
-  title: string;
-  link: string;
-  icon: LucideIcon
-}
-
-export interface sidebarWorkspaceItemProps{
-
-  title: string;
-  link: string;
-  icon: LucideIcon
-}
-
-export const sidebarOrganizationItemsList: sidebarOrganizationItemProps[] = [
+export const sidebarOrganizationItemsList: sidebarItemProps[] = [
 
   {
     title: "Overview",
@@ -74,7 +65,7 @@ export const sidebarOrganizationItemsList: sidebarOrganizationItemProps[] = [
   },
 ]
 
-export const sidebarBugItemsList: sidebarBugItemProps[] = [
+export const sidebarBugItemsList: sidebarItemProps[] = [
 
   {
     title: "All Bugs",
@@ -87,9 +78,14 @@ export const sidebarBugItemsList: sidebarBugItemProps[] = [
     link: "/bugs/bug-board",
     icon: Columns4  ,
   },
+  {
+    title: "Assign Bugs",
+    link: "/bugs/assign",
+    icon: UserRoundPlus  ,
+  },
 ]
 
-export const sidebarWorkspaceItemsList: sidebarWorkspaceItemProps[] = [
+export const sidebarWorkspaceItemsList: sidebarItemProps[] = [
   {
     title: "Security",
     link: "/security",
@@ -117,4 +113,38 @@ export const sidebarWorkspaceItemsList: sidebarWorkspaceItemProps[] = [
     link: "/settings",
     icon: Settings,
   },
+]
+
+export type SidebarLinkItem = {
+  id: number
+  icon: LucideIcon
+  sidebarLinkTitle: string
+  sidebarLinkItemsList: sidebarItemProps[]
+}
+
+export const SidebarLinkItems: SidebarLinkItem[] = [
+  {id:1,
+    icon: BuildingComplex,
+   sidebarLinkTitle: "organization",
+   sidebarLinkItemsList: sidebarOrganizationItemsList,
+  },
+
+  {id:2,
+    icon: Bug,
+   sidebarLinkTitle: "bugs",
+   sidebarLinkItemsList: sidebarBugItemsList,
+  },
+
+  {id:3,
+    icon: UserGroup,
+   sidebarLinkTitle: "collaboration",
+   sidebarLinkItemsList: sidebarBugItemsList,
+  },
+
+  {id:4,
+   sidebarLinkTitle: "workspace",
+   icon:UsersRoundCollaboration,
+   sidebarLinkItemsList: sidebarWorkspaceItemsList,
+  },
+
 ]

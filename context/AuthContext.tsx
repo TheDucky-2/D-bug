@@ -9,7 +9,8 @@ type AuthContext = {
     session: typeof authClient.$Infer.Session.session | null
     isLoading:  boolean;
     isAuthenticated: boolean;
-    signOut: () => void
+    signOut: () => void;
+    loginWithGithub: () => void;
 }
 
 
@@ -31,10 +32,18 @@ export const AuthProvider = ({
         router.replace("/auth/login")
     }
 
+    const loginWithGithub = async() => {
+
+        const data = await authClient.signIn.social({
+            provider: "github"
+        })
+
+        console.log("Github data", data)
+    }
 
     return <AuthContext.Provider
     value={{user, session: session?.session ?? null, isLoading: isPending, 
-        isAuthenticated: !!user, signOut
+        isAuthenticated: !!user, signOut, loginWithGithub
 
     }}
     >

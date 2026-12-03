@@ -10,6 +10,7 @@ import { AlertTriangle, Bug, Building2, CalendarClock, CheckCircle, Clock, Home,
 import CreateTeamForm from "@/components/Team/CreateTeamForm";
 import {Card,CardContent, CardDescription, CardTitle } from "@/components/ui/card";
 import { LucideIcon } from "lucide-react/types";
+import { BreadCrumbLinks } from "@/components/BreadCrumbLinks/BreadCrumbLinks";
 
 export type TeamStat = {
   id: string
@@ -19,6 +20,19 @@ export type TeamStat = {
   icon: LucideIcon
 
 }
+
+export const TeamsPageBreadCrumbLinks = [
+  {
+  id: 1,
+  title: "Organization",
+  href:"/organization"
+},
+  {
+  id: 2,
+  title: "Teams",
+  href:"/teams"
+},
+]
 
 
 const Teams = () => {
@@ -146,6 +160,10 @@ const Teams = () => {
         {/* Page title */}
         <section className="mb-8 flex flex-col justify-between gap-4 pb-7 sm:flex-row sm:items-center">
           <div>
+            <BreadCrumbLinks
+            breadCrumbLinkList={TeamsPageBreadCrumbLinks}
+            />
+
             <h1 className="text-3xl font-semibold tracking-tight">
               Teams
             </h1>

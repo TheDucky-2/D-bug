@@ -408,7 +408,8 @@ export const ModelName = {
   Account: 'Account',
   Verification: 'Verification',
   Member: 'Member',
-  Invitation: 'Invitation'
+  Invitation: 'Invitation',
+  SsoProvider: 'SsoProvider'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -424,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "organization" | "project" | "bugComment" | "bug" | "team" | "teamMember" | "session" | "account" | "verification" | "member" | "invitation"
+    modelProps: "user" | "organization" | "project" | "bugComment" | "bug" | "team" | "teamMember" | "session" | "account" | "verification" | "member" | "invitation" | "ssoProvider"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1316,6 +1317,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SsoProvider: {
+      payload: Prisma.$SsoProviderPayload<ExtArgs>
+      fields: Prisma.SsoProviderFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SsoProviderFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoProviderPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SsoProviderFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoProviderPayload>
+        }
+        findFirst: {
+          args: Prisma.SsoProviderFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoProviderPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SsoProviderFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoProviderPayload>
+        }
+        findMany: {
+          args: Prisma.SsoProviderFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoProviderPayload>[]
+        }
+        create: {
+          args: Prisma.SsoProviderCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoProviderPayload>
+        }
+        createMany: {
+          args: Prisma.SsoProviderCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SsoProviderCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoProviderPayload>[]
+        }
+        delete: {
+          args: Prisma.SsoProviderDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoProviderPayload>
+        }
+        update: {
+          args: Prisma.SsoProviderUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoProviderPayload>
+        }
+        deleteMany: {
+          args: Prisma.SsoProviderDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SsoProviderUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SsoProviderUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoProviderPayload>[]
+        }
+        upsert: {
+          args: Prisma.SsoProviderUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoProviderPayload>
+        }
+        aggregate: {
+          args: Prisma.SsoProviderAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSsoProvider>
+        }
+        groupBy: {
+          args: Prisma.SsoProviderGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SsoProviderGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SsoProviderCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SsoProviderCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1521,6 +1596,21 @@ export const InvitationScalarFieldEnum = {
 } as const
 
 export type InvitationScalarFieldEnum = (typeof InvitationScalarFieldEnum)[keyof typeof InvitationScalarFieldEnum]
+
+
+export const SsoProviderScalarFieldEnum = {
+  id: 'id',
+  issuer: 'issuer',
+  oidcConfig: 'oidcConfig',
+  samlConfig: 'samlConfig',
+  userId: 'userId',
+  providerId: 'providerId',
+  organizationId: 'organizationId',
+  domain: 'domain',
+  domainVerified: 'domainVerified'
+} as const
+
+export type SsoProviderScalarFieldEnum = (typeof SsoProviderScalarFieldEnum)[keyof typeof SsoProviderScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1893,6 +1983,7 @@ export type GlobalOmitConfig = {
   verification?: Prisma.VerificationOmit
   member?: Prisma.MemberOmit
   invitation?: Prisma.InvitationOmit
+  ssoProvider?: Prisma.SsoProviderOmit
 }
 
 /* Types for Logging */

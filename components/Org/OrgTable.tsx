@@ -84,7 +84,7 @@ function RowActions({
   return (<DropdownMenu>
 			<DropdownMenuTrigger 
       render={
-        		<div className="flex justify-end">
+     
 					<Button
 						size="icon"
 						variant="ghost"
@@ -93,7 +93,7 @@ function RowActions({
 					>
 						<EllipsisIcon size={16} aria-hidden="true" />
 					</Button>
-				</div>
+
       }
       >
 

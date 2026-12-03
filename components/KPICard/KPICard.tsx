@@ -5,10 +5,10 @@ import type { LucideIcon } from "lucide-react";
 export interface KPI{
     id: number;
     title: string;
-    data: number | string;
+    value: number | string;
     description?: string;
     icon: LucideIcon;
-    iconColor: string;
+    iconColor?: string;
 }
 
 export type KPICardProps = {
@@ -24,12 +24,12 @@ const KPICard = ({kpi}: KPICardProps): React.ReactNode => {
           {kpi.title}
         </h2>
 
-        <kpi.icon  size={18} className="text-[var(--text-tertiary)]"/>
+        <kpi.icon  size={18} className={kpi?.iconColor ? kpi.iconColor : "text-(--text-tertiary)"}/>
       </header>
 
       <main>
         <h3 className="kpi-card-data">
-          {kpi.data}
+          {kpi.value}
         </h3>
       </main>
 

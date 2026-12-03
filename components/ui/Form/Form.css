@@ -12,17 +12,15 @@
 }
 
 .form-title{
-  color: var(--color-zinc-700);
+  color: var(--text-primary);
 font-size: var(--text-2xl);
 }
 
 .form-description{
-  background-color: var(--color-zinc-200);
-  color: var(--color-zinc-600);
-  border: 1px solid var(--border);
+
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
   border-radius: 4px;
-    padding-inline: var(--space-2);
-      padding-block: var(--space-2);
 
 }
 .form-separator{
@@ -32,27 +30,26 @@ font-size: var(--text-2xl);
 }
 
 .input{
-    background-color: var(--color-zinc-100);
-    color: var(--color-zinc-900);
+    background-color: var(--background);
+    color: var(--text-primary);
     font-size: var(--text-sm);
     padding-inline: var(--space-2);
       padding-block: var(--space-2);
       border-radius: 8px;
-      border: 1px solid var(--color-zinc-300);
+
         width: 100%;
 }
 
 .input-label{
-  color: var(--color-zinc-800);
+  color: var(--text-secondary);
   font-size: var(--text-xs);
 }
 
 .select{
         padding-inline: var(--space-2);
         padding-block: var(--space-2);
-    background-color: var(--color-zinc-200);
-    color: var(--color-zinc-900);
-  border: 1px solid var(--color-red-100);
+    background-color: var(--background);
+    color: var(--text-primary);
   width: 100%;
         border-radius: 8px;
 }

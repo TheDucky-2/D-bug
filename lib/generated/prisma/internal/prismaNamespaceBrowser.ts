@@ -62,7 +62,8 @@ export const ModelName = {
   Account: 'Account',
   Verification: 'Verification',
   Member: 'Member',
-  Invitation: 'Invitation'
+  Invitation: 'Invitation',
+  SsoProvider: 'SsoProvider'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -247,6 +248,21 @@ export const InvitationScalarFieldEnum = {
 } as const
 
 export type InvitationScalarFieldEnum = (typeof InvitationScalarFieldEnum)[keyof typeof InvitationScalarFieldEnum]
+
+
+export const SsoProviderScalarFieldEnum = {
+  id: 'id',
+  issuer: 'issuer',
+  oidcConfig: 'oidcConfig',
+  samlConfig: 'samlConfig',
+  userId: 'userId',
+  providerId: 'providerId',
+  organizationId: 'organizationId',
+  domain: 'domain',
+  domainVerified: 'domainVerified'
+} as const
+
+export type SsoProviderScalarFieldEnum = (typeof SsoProviderScalarFieldEnum)[keyof typeof SsoProviderScalarFieldEnum]
 
 
 export const SortOrder = {

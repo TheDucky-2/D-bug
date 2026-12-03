@@ -2,10 +2,12 @@
   "name": "dbug",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "next build",
     "dev": "next dev",
     "start": "next start",
+    "email:dev": "email dev --dir emails",
     "lint": "eslint",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
@@ -14,6 +16,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@better-auth/sso": "^1.7.29",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/modifiers": "^9.0.0",
     "@dnd-kit/sortable": "^10.0.0",
@@ -25,6 +28,8 @@
     "@opennextjs/cloudflare": "^1.20.19",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@react-email/components": "^1.0.12",
+    "@react-email/render": "^2.3.1",
     "@tanstack/react-table": "^9.3.1",
     "@tanstack/react-virtual": "^3.14.31",
     "better-auth": "^1.7.29",
@@ -35,6 +40,7 @@
     "lucide-react": "^1.80.0",
     "motion": "^14.14.0",
     "next": "16.4.6",
+    "octokit": "^5.0.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "resend": "^6.41.0",
@@ -44,6 +50,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@react-email/ui": "^6.11.18",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -51,6 +58,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "prisma": "^7.10.1",
+    "react-email": "^6.11.18",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "wrangler": "^4.170.0"

@@ -47,9 +47,6 @@
 }
 
 
-
-
-
 .dashboard-content-header{
     grid-column: span 12;
     display: flex;
@@ -87,6 +84,25 @@
     border: none;
 }
 
+
+.dashboard-secondary-btn{
+    cursor: pointer;
+    font-size: var(--font-ms);
+    display: flex;
+    gap: var(--gap-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: 50px;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    padding-block: var(--gap-sm);
+    color: var(--text-primary);
+}
+
+.dashboard-secondary-btn:hover{
+    color:  var(--mention);
+    background-color: var(--text-on-primary);
+}
 
 /* KPI Cards*/
 

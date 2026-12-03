@@ -452,10 +452,12 @@ export default function Home() {
             </p>
 
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a href="#get-started" className="primary-btn hover:-translate-y-1">
-                Let's d-bug
+              <Link 
+              href="/auth/register" 
+              className="primary-btn">
+                Let&apos;s d-bug
                 <ArrowRight size={16} className="transition group-hover:translate-x-1" />
-              </a>
+              </Link>
               <a href="#features" className="secondary-btn">
                 Explore features <ChevronRight size={15} />
               </a>
